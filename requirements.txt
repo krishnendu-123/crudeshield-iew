@@ -1,0 +1,12 @@
+streamlit>=1.38.0
+duckdb>=1.1.0
+pandas>=2.2.0
+numpy>=1.26.0
+scipy>=1.13.0
+scikit-learn>=1.5.0
+plotly>=5.22.0
+requests>=2.32.0
+yfinance>=0.2.43
+networkx>=3.3
+fpdf2>=2.7.9
+openpyxl>=3.1.2
