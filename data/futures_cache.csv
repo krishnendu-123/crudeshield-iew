@@ -1,0 +1,7 @@
+tenor_idx,tenor_label,days_to_expiry,brent_fut,wti_fut,diesel_crack_usd,gasoline_crack_usd,source_mode,fetched_at
+1,M1 (CLF27),30,91.68,83.27,54.1,11.84,Live NYMEX/ICE Futures (Yahoo Finance),2026-12-04 19:58 UTC
+2,M2 (CLG27),60,90.54,82.13,55.24,12.98,Live NYMEX/ICE Futures (Yahoo Finance),2026-12-04 19:58 UTC
+3,M3 (CLH27),90,89.39,80.98,56.39,14.13,Live NYMEX/ICE Futures (Yahoo Finance),2026-12-04 19:58 UTC
+4,M4 (CLJ27),120,88.21,79.8,57.57,15.31,Live NYMEX/ICE Futures (Yahoo Finance),2026-12-04 19:58 UTC
+5,M5 (CLK27),150,87.09,78.68,58.69,16.43,Live NYMEX/ICE Futures (Yahoo Finance),2026-12-04 19:58 UTC
+6,M6 (CLM27),180,85.95,77.54,59.83,17.57,Live NYMEX/ICE Futures (Yahoo Finance),2026-12-04 19:58 UTC
