@@ -380,8 +380,11 @@ with tabs[2]:
             s1.metric("Active Scenario Cost", f"${solver_out['avg_landed_usd']}/bbl", f"Naive Spot: ${solver_out['naive_landed_usd']}/bbl")
             s2.metric("Expected Cost (All 9 Scen.)", f"${solver_out['expected_scen_usd']}/bbl", f"Savings: INR {solver_out['savings_cr_per_month']:,.0f} Cr/mo")
             s3.metric("CVaR-90% Worst-Case Cost", f"${solver_out['cvar_90_usd']}/bbl", f"VaR-90 (eta): ${solver_out['var_90_usd']}/bbl")
+            alloc_view = solver_out["alloc_df"][["grade", "supplier", "chokepoint", "Committed Base (kbd)", "Spot Recourse (kbd)", "Allocated (kbd)", "Share (%)"]]
             st.dataframe(
-                solver_out["alloc_df"][["grade", "supplier", "chokepoint", "Committed Base (kbd)", "Spot Recourse (kbd)", "Allocated (kbd)", "Share (%)"]],
+                alloc_view.style
+                .set_properties(**{"color": "#000000", "font-weight": "600"})
+                .format("{:.1f}", subset=["Committed Base (kbd)", "Spot Recourse (kbd)", "Allocated (kbd)", "Share (%)"]),
                 width="stretch", hide_index=True,
             )
             st.caption(
