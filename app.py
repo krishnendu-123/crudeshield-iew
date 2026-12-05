@@ -209,43 +209,20 @@ with tabs[0]:
         fig_ttp.update_layout(
             height=300,
             margin=dict(l=10, r=10, t=10, b=10),
-            plot_bgcolor="#FFFFFF",
-            paper_bgcolor="#FFFFFF",
             font=dict(color="#000000", size=13),
-            xaxis=dict(
-                title="<b>Days Until Pain</b>",
-                showline=True,
-                linewidth=2,
-                linecolor="#000000",
-                ticks="outside",
-                tickcolor="#000000",
-                tickwidth=1.5,
-                showgrid=True,
-                gridcolor="#CBD5E1",
-                zeroline=True,
-                zerolinecolor="#000000",
-                zerolinewidth=2,
-                tickfont=dict(color="#000000", size=13, weight="bold"),
-                title_font=dict(color="#000000", size=14),
-            ),
-            yaxis=dict(
-                title="<b>Cluster</b>",
-                showline=True,
-                linewidth=2,
-                linecolor="#000000",
-                ticks="outside",
-                tickcolor="#000000",
-                tickwidth=1.5,
-                tickfont=dict(color="#000000", size=13, weight="bold"),
-                title_font=dict(color="#000000", size=14),
-            ),
-            legend=dict(
-                font=dict(color="#000000", size=13, weight="bold"),
-                title_font=dict(color="#000000", size=13, weight="bold"),
-            ),
+            xaxis=dict(tickfont=dict(color="#000000", size=13), title_font=dict(color="#000000", size=14)),
+            yaxis=dict(tickfont=dict(color="#000000", size=13), title_font=dict(color="#000000", size=14)),
+            legend=dict(font=dict(color="#000000", size=13), title_font=dict(color="#000000", size=13)),
         )
         fig_ttp.update_traces(textfont=dict(size=13, family="Arial Black"))
-        st.plotly_chart(fig_ttp, width="stretch", theme=None)
+        st.plotly_chart(fig_ttp, width="stretch")
+        st.table(
+            ttp_df.style
+            .set_properties(**{"color": "#000000", "font-weight": "600", "font-size": "14px"})
+            .set_table_styles([{"selector": "th", "props": [("color", "#000000"), ("font-weight", "700"), ("background-color", "#E6ECF5")]}])
+            .format({c: "{:.1f}" for c in ttp_df.select_dtypes("float").columns}),
+            width="stretch", hide_index=True,
+        )
         
     with col_r:
         st.markdown(f"**Hormuz Tanker Crossings & Empirical Transit Deficit** (`{hormuz_df.iloc[-1]['source_mode']}`)")
