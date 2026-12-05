@@ -113,7 +113,6 @@ emp_hormuz_default = _emp_cut("chokepoint6", 60)
 emp_redsea_default = _emp_cut("chokepoint4", 35)
 
 st.sidebar.subheader("Scenario Stress & CVaR Controls")
-st.sidebar.caption("Defaults initialized from latest IMF PortWatch drops.")
 hormuz_cut = st.sidebar.slider("Hormuz Disruption (%)", 0, 95, emp_hormuz_default, 5) / 100.0
 red_sea_cut = st.sidebar.slider("Red Sea / Bab el-Mandeb Cut (%)", 0, 90, emp_redsea_default, 5) / 100.0
 russia_cut = st.sidebar.slider("Russia Sanctions Cut (%)", 0, 80, 0, 5) / 100.0
@@ -121,7 +120,6 @@ price_shock_usd = st.sidebar.slider(
     "Incremental Brent Shock ($/bbl)", 0, 40, 0, 1,
     help="Added on top of live FRED Brent. Default $0 avoids double-counting active crisis pricing; slide up to stress-test an extra +$5 to +$40 jump.",
 )
-st.sidebar.caption(f"Active Brent used by LP: **${float(latest['brent']) + price_shock_usd:.2f}/bbl** (Live ${float(latest['brent']):.2f} + ${price_shock_usd})")
 awrp_pct = st.sidebar.slider("War-Risk Insurance AWRP (% hull)", 0.25, 10.0, 4.5, 0.25)
 comm_tank_days = st.sidebar.slider("OMC Commercial Crude Cover (days, MoPNG ref)", 8, 45, 19, 1)
 cvar_weight = st.sidebar.slider("CVaR-90% Tail Risk Aversion (lambda)", 0.0, 0.95, 0.40, 0.05)
@@ -174,12 +172,7 @@ playbook_df = build_trigger_playbook(
 # Header KPI Banner
 st.title("CrudeShield 2.0 — AI-Powered Crude Procurement & Supply-Risk Intelligence")
 c1, c2, c3, c4, c5 = st.columns(5)
-c1.metric(
-    "Maritime Risk Regime",
-    str(latest["regime"]),
-    f"Stress: {latest['stress_pct']}/100 | H-Drop: {latest['hormuz_def_7d']}%",
-    delta_color="off",
-)
+c1.metric("Current Regime", str(latest["regime"]), f"Stress: {latest['stress_pct']}/100 | H-Drop: {latest['hormuz_def_7d']}%")
 c2.metric("Indian Crude Basket", f"${latest['icb_usd']}/bbl", f"INR {latest['icb_inr']:,.0f}/bbl")
 c3.metric("Effective Diversification", f"{eff_div['n_eff_chokepoints']} sea-lane", f"Looks like {eff_div['nominal_count']} active suppliers")
 c4.metric("Earliest Cluster Pain", f"Day {ttp_df.iloc[0]['Days Until Pain']}", f"{ttp_df.iloc[0]['Cluster']}")
@@ -246,10 +239,8 @@ with tabs[0]:
         st.dataframe(anom_bench, width="stretch", hide_index=True)
         st.caption("False-alarm rates evaluated strictly on calm holdout period (Jul 2022 - Oct 2023).")
 
-    with st.expander("IMF PortWatch Multi-Chokepoint Summary, JODI-Oil Export Ceilings & EIA STEO Surplus Capacity"):
-        p1, p2 = st.columns(2)
-        p1.dataframe(chokepoints_summary, width="stretch", hide_index=True)
-        p2.dataframe(eia_steo_df.tail(12), width="stretch", hide_index=True)
+    with st.expander("IMF PortWatch Multi-Chokepoint Summary & JODI-Oil Export Ceilings"):
+        st.dataframe(chokepoints_summary, width="stretch", hide_index=True)
         st.dataframe(jodi_df, width="stretch", hide_index=True)
 
     st.divider()
@@ -350,12 +341,6 @@ with tabs[1]:
 # --- TAB 3: TWO-STAGE PHYSICAL SUPPLY-CUT CVaR-90% LP, PRICE SHOCK & WEIGHT SENSITIVITY ---
 with tabs[2]:
     st.subheader("Two-Stage Physical Supply-Cut CVaR-90% LP (Shared Country Caps, Bypass Terminals, Wiehe & LPG)")
-    if solver_out["success"]:
-        st.caption(
-            f"Active Scenario Brent Input: **${solver_out['effective_brent_usd']}/bbl** "
-            f"(Live FRED Brent `${float(latest['brent']):.2f}` + User Incremental Shock `+${solver_out['live_price_shock_usd']:.0f}/bbl`) | "
-            f"Weight Profile: `{weight_profile}`"
-        )
 
     w1, w2 = st.columns([1.0, 1.35])
     with w1:
@@ -451,10 +436,7 @@ with tabs[2]:
     st.markdown("**Shared Country JODI Ceilings & Bypass Terminal Bottlenecks (Zero Double-Counting)**")
     if solver_out["success"]:
         st.dataframe(solver_out["cap_audit_df"], width="stretch", hide_index=True)
-        st.caption(
-            "Shared country ceilings (25% of latest JODI global exports or TradeStat-anchored caps) prevent multi-grade double-counting. "
-            "Fujairah (ADCOP) and Yanbu (Petroline) carry explicit India-accessible pipeline/berth bottlenecks."
-        )
+       
 
     st.divider()
     r1, r2 = st.columns([1.15, 1.0])
@@ -489,7 +471,7 @@ with tabs[2]:
     st.dataframe(compute_cross_psu_swap(float(latest["usd_inr"]), refineries_df=refineries_df, assays_df=assays_df), width="stretch", hide_index=True)
 
     st.divider()
-    st.subheader("Deterministic 4-Spec Drop-In Assay Screener (Quick Q&A Reference — Separate from Fleet CVaR LP)")
+    st.subheader("Deterministic 4-Spec Drop-In Assay Screener")
     s_left, s_right = st.columns([0.9, 2.1])
     with s_left:
         blocked_grade = st.selectbox("Blocked / Disrupted Crude Grade", assays_df["grade"].tolist(), index=0)
@@ -505,11 +487,7 @@ with tabs[2]:
     )
     with s_right:
         st.dataframe(sub_df, width="stretch", hide_index=True)
-        st.caption(
-            f"Closest single-grade drop-in matches to **{blocked_grade}** "
-            f"({b_row['api']} deg API, {b_row['sulphur']}% S, {b_row['tan']} TAN, {b_row['ccr']}% CCR). "
-            "Note: Fleet blending optimization is performed by the Two-Stage CVaR-90% LP above."
-        )
+       
 
     fig_sub = go.Figure(
         data=go.Heatmap(
@@ -530,7 +508,7 @@ with tabs[2]:
 
 # --- TAB 4: P1-FIXED HISTORICAL REPLAY (ZERO FABRICATED GAPS) ---
 with tabs[3]:
-    st.subheader("Point-in-Time 2026 Shock Replay (Calm-Calibrated Alerts & Identical Empirical AWRP)")
+    st.subheader("Point-in-Time 2026 Shock Replay")
     if replay["sudden_onset"]:
         st.info(
             f"**Sudden Weekend Shock Detected ({replay['amber_trigger_date']}):** Strikes began Saturday Feb 28 and Hormuz traffic "
@@ -563,7 +541,7 @@ with tabs[3]:
 
 # --- TAB 5: TRIGGER PLAYBOOK & CVC EXPORT ---
 with tabs[4]:
-    st.subheader("Actionable Trigger Playbook (Calm-Calibrated Thresholds & Solver Breakevens)")
+    st.subheader("Actionable Trigger Playbook")
     st.dataframe(playbook_df, width="stretch", hide_index=True)
 
     st.subheader("Enterprise Handoff: SHA-256 CVC/COPC Audit Dossier & ERP Connectors")
