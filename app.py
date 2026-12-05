@@ -174,7 +174,12 @@ playbook_df = build_trigger_playbook(
 # Header KPI Banner
 st.title("CrudeShield 2.0 — AI-Powered Crude Procurement & Supply-Risk Intelligence")
 c1, c2, c3, c4, c5 = st.columns(5)
-c1.metric("Current Regime", str(latest["regime"]), f"Stress: {latest['stress_pct']}/100 | H-Drop: {latest['hormuz_def_7d']}%")
+c1.metric(
+    "Maritime Risk Regime",
+    str(latest["regime"]),
+    f"Stress: {latest['stress_pct']}/100 | H-Drop: {latest['hormuz_def_7d']}%",
+    delta_color="off",
+)
 c2.metric("Indian Crude Basket", f"${latest['icb_usd']}/bbl", f"INR {latest['icb_inr']:,.0f}/bbl")
 c3.metric("Effective Diversification", f"{eff_div['n_eff_chokepoints']} sea-lane", f"Looks like {eff_div['nominal_count']} active suppliers")
 c4.metric("Earliest Cluster Pain", f"Day {ttp_df.iloc[0]['Days Until Pain']}", f"{ttp_df.iloc[0]['Cluster']}")
