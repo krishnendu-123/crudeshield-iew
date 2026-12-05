@@ -206,10 +206,23 @@ with tabs[0]:
             text="Days Until Pain",
             color_discrete_map={"CRITICAL (Short before cargo arrives)": "#d93025", "TIGHT (<5d cushion)": "#f29900", "COVERED": "#1e8e3e"},
         )
-        fig_ttp.update_layout(height=300, margin=dict(l=10, r=10, t=10, b=10))
+        fig_ttp.update_layout(
+            height=300,
+            margin=dict(l=10, r=10, t=10, b=10),
+            font=dict(color="#000000", size=13),
+            xaxis=dict(tickfont=dict(color="#000000", size=13), title_font=dict(color="#000000", size=14)),
+            yaxis=dict(tickfont=dict(color="#000000", size=13), title_font=dict(color="#000000", size=14)),
+            legend=dict(font=dict(color="#000000", size=13), title_font=dict(color="#000000", size=13)),
+        )
+        fig_ttp.update_traces(textfont=dict(size=13, family="Arial Black"))
         st.plotly_chart(fig_ttp, width="stretch")
-        st.dataframe(ttp_df, width="stretch", hide_index=True)
-
+        st.table(
+            ttp_df.style
+            .set_properties(**{"color": "#000000", "font-weight": "600", "font-size": "14px"})
+            .set_table_styles([{"selector": "th", "props": [("color", "#000000"), ("font-weight", "700"), ("background-color", "#E6ECF5")]}])
+            .format({c: "{:.1f}" for c in ttp_df.select_dtypes("float").columns}),
+            width="stretch", hide_index=True,
+        )
     with col_r:
         st.markdown(f"**Hormuz Tanker Crossings & Empirical Transit Deficit** (`{hormuz_df.iloc[-1]['source_mode']}`)")
         fig_h = go.Figure()
