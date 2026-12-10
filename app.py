@@ -251,7 +251,6 @@ with tabs[0]:
     with a2:
         st.markdown("**Out-of-Sample Event Backtest: Red Sea (Dec 2023) & Hormuz (Mar 2026)**")
         st.dataframe(anom_bench, width="stretch", hide_index=True)
-        st.caption("False-alarm rates evaluated strictly on calm holdout period (Jul 2022 - Oct 2023).")
 
     with st.expander("IMF PortWatch Multi-Chokepoint Summary & JODI-Oil Export Ceilings"):
         st.dataframe(chokepoints_summary, width="stretch", hide_index=True)
