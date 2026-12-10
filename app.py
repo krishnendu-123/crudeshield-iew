@@ -243,7 +243,7 @@ with tabs[0]:
         st.dataframe(path_df, width="stretch", hide_index=True)
 
     st.divider()
-    st.subheader(f"Maritime Anomaly Detection: Isolation Forest vs. Rolling Z-Score Baseline ({joint_info['joint_status']})")
+    st.subheader(f"Maritime Anomaly Detection: Isolation Forest vs. Rolling Z-Score Baseline")
     a1, a2 = st.columns([1.25, 1.0])
     with a1:
         st.markdown("**Live 4-Chokepoint Status (Trained on Calm 2019-Oct 2023 PortWatch Flows)**")
@@ -258,7 +258,7 @@ with tabs[0]:
         st.dataframe(jodi_df, width="stretch", hide_index=True)
 
     st.divider()
-    st.subheader("90-Day Maritime News Confirmation Signal (GDELT timelinevol + timelinetone)")
+    st.subheader("90-Day Maritime News Confirmation Signal")
     g_conf = summarize_gdelt_confirmation(gdelt_timeline, anom_sum)
     getattr(st, g_conf["badge_level"])(g_conf["headline"])
 
